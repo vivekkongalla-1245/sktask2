@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #172a3a;
+        }
+
+        /* Header */
+        header {
+            height: 140px;
+            background-color: #2d4358;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 44px;
+        }
+
+        /* Main layout */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 298px;
+            background-color: #eef1f2;
+            padding: 45px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 30px;
+            margin-top: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            margin: 22px 0;
+            font-size: 25px;
+            color: #0000ee;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 50px;
+        }
+
+        .content h2 {
+            font-size: 36px;
+            margin-top: 10px;
+        }
+
+        .content p {
+            font-size: 24px;
+            line-height: 1.7;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #f4f6f7;
+            padding: 20px;
+            width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px #ccc;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .card p {
+            font-size: 18px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 18px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2d4358;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        /* Buttons */
+        button {
+            padding: 8px 14px;
+            border: none;
+            background-color: #2d4358;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d2e3e;
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>SaiKet Company Portal</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+
+            <h2>Navigation</h2>
+
+            <a onclick="showDashboard()">Dashboard</a>
+
+            <a onclick="showProjects()">Projects</a>
+
+            <a onclick="showTeams()">Teams</a>
+
+            <a onclick="showReports()">Reports</a>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="content" id="mainContent">
+
+            <h2>Welcome</h2>
+
+            <p>
+                This is the main content area. It adapts seamlessly
+                across devices, ensuring a professional and
+                user-friendly experience.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* DASHBOARD */
+
+        function showDashboard() {
+
+            document.getElementById("mainContent").innerHTML = `
+
+                <h2>Dashboard</h2>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h3>Total Projects</h3>
+                        <p>12</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Active Projects</h3>
+                        <p>5</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Completed Projects</h3>
+                        <p>7</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Team Members</h3>
+                        <p>25</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pending Reports</h3>
+                        <p>3</p>
+                    </div>
+
+                </div>
+
+                <h2>Recent Activities</h2>
+
+                <ul>
+                    <li>New project started</li>
+                    <li>Team member added</li>
+                    <li>Monthly report submitted</li>
+                </ul>
+            `;
+        }
+
+
+        /* PROJECTS */
+
+        function showProjects() {
+
+            document.getElementById("mainContent").innerHTML = `
+
+                <h2>Projects</h2>
+
+                <table>
+
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Team</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <tr>
+                        <td>Website Development</td>
+                        <td>Web Team</td>
+                        <td>Active</td>
+                        <td>30 Aug 2026</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Mobile Application</td>
+                        <td>App Team</td>
+                        <td>Active</td>
+                        <td>15 Sep 2026</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Company Portal</td>
+                        <td>IT Team</td>
+                        <td>Completed</td>
+                        <td>10 Aug 2026</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Marketing Campaign</td>
+                        <td>Marketing Team</td>
+                        <td>Pending</td>
+                        <td>25 Sep 2026</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                </table>
+            `;
+        }
+
+
+        /* TEAMS */
+
+        function showTeams() {
+
+            document.getElementById("mainContent").innerHTML = `
+
+                <h2>Our Teams</h2>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h3>Web Development Team</h3>
+                        <p>
+                            Team Leader: Rahul<br>
+                            Members: 5<br>
+                            Project: Website Development
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Mobile Development Team</h3>
+                        <p>
+                            Team Leader: Priya<br>
+                            Members: 6<br>
+                            Project: Mobile Application
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Marketing Team</h3>
+                        <p>
+                            Team Leader: Arjun<br>
+                            Members: 4<br>
+                            Project: Marketing Campaign
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>HR Team</h3>
+                        <p>
+                            Team Leader: Anjali<br>
+                            Members: 3
+                        </p>
+                    </div>
+
+                </div>
+            `;
+        }
+
+
+        /* REPORTS */
+
+        function showReports() {
+
+            document.getElementById("mainContent").innerHTML = `
+
+                <h2>Reports</h2>
+
+                <table>
+
+                    <tr>
+                        <th>Report</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <tr>
+                        <td>Monthly Project Report</td>
+                        <td>Aug 2026</td>
+                        <td>Completed</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Team Performance Report</td>
+                        <td>Aug 2026</td>
+                        <td>Completed</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Project Budget Report</td>
+                        <td>Aug 2026</td>
+                        <td>Pending</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>Employee Activity Report</td>
+                        <td>Aug 2026</td>
+                        <td>Completed</td>
+                        <td><button>View</button></td>
+                    </tr>
+
+                </table>
+
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
